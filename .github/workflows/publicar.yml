@@ -1,0 +1,50 @@
+# Publica o site no GitHub Pages sempre que algo é enviado para a branch main.
+# Antes de publicar, atualiza a lista de fotos (images/manifest.js); por isso basta
+# colocar uma imagem em images/projetos, images/obras ou images/desenhos.
+#
+# Requisito (uma vez só): Settings > Pages > Source = "GitHub Actions".
+name: Publicar site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:          # permite rodar manualmente na aba Actions
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@v4
+
+      - name: Atualizar a lista de fotos
+        run: python3 tools/gerar-manifesto.py
+
+      - name: Separar só os arquivos do site
+        run: |
+          mkdir _site
+          cp -r index.html css js images _site/
+
+      - name: Preparar o Pages
+        uses: actions/configure-pages@v5
+
+      - name: Enviar o site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Publicar
+        id: deployment
+        uses: actions/deploy-pages@v4
