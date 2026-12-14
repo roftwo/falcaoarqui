@@ -330,7 +330,7 @@
       </div>
 
       <div class="ccb-result highlight">
-        <div class="ccb-res-label">Investimento em Projetos (3,0%)</div>
+        <div class="ccb-res-label">Investimento em Projetos (Arquitetônico, Estrutural, elétrico etc. )</div>
         <div class="ccb-res-value" id="ccb-res-proj">R$ 0,00</div>
         <div class="ccb-res-sub" id="ccb-res-proj-m2">Equivalente a R$ 0,00 / m²</div>
       </div>
@@ -386,7 +386,7 @@
         root.querySelector('#ccb-res-obra-m2').textContent = `Custo efetivo: ${formatBRL(area > 0 ? obra / area : 0)} / m²`;
 
         root.querySelector('#ccb-res-proj').textContent = formatBRL(proj);
-        root.querySelector('#ccb-res-proj-m2').textContent = `Equivalente a ${formatBRL(area > 0 ? proj / area : 0)} / m²`;
+        root.querySelector('#ccb-res-proj-m2').textContent = `Aproximadamete ${formatBRL(area > 0 ? proj / area : 0)} / m² 3,00% do valor da obra`;
 
         root.querySelector('#ccb-res-total').textContent = formatBRL(total);
         root.querySelector('#ccb-det-base').textContent = formatBRL(base);
