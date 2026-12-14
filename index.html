@@ -110,16 +110,310 @@
 
 <!-- ============ calculadora de orçamento ============ valor por metro quadrado -->
 
-<div style="max-width: 300px; font-family: sans-serif;">
-  <h3>Simulador de Orçamento</h3>
-  <label>Área (m²):</label>
-  <input type="number" id="area" placeholder="Ex: 50" oninput="calcular()" style="width: 100%; margin-bottom: 10px;">
-  
-  <label>Valor por m² (R$):</label>
-  <input type="number" id="valor" value="150" oninput="calcular()" style="width: 100%; margin-bottom: 10px;">
-  
-  <p><strong>Total estimado: R$ <span id="resultado">0,00</span></strong></p>
+<!-- INÍCIO DA CALCULADORA CUB-BA -->
+<div id="calc-cub-ba">
+  <style>
+    #calc-cub-ba {
+      --ccb-bg: #0f172a;
+      --ccb-card: #1e293b;
+      --ccb-border: #334155;
+      --ccb-primary: #d4af37;
+      --ccb-primary-hover: #b5952f;
+      --ccb-text: #f8fafc;
+      --ccb-muted: #94a3b8;
+      --ccb-accent-bg: rgba(212, 175, 55, 0.1);
+
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--ccb-bg);
+      color: var(--ccb-text);
+      line-height: 1.5;
+      padding: 2rem 1.5rem;
+      border-radius: 16px;
+      max-width: 940px;
+      margin: 2rem auto;
+      box-sizing: border-box;
+    }
+
+    #calc-cub-ba *, #calc-cub-ba *::before, #calc-cub-ba *::after {
+      box-sizing: border-box;
+    }
+
+    #calc-cub-ba .ccb-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    #calc-cub-ba .ccb-header h3 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--ccb-primary);
+      margin: 0 0 0.4rem 0;
+    }
+
+    #calc-cub-ba .ccb-header p {
+      color: var(--ccb-muted);
+      font-size: 0.92rem;
+      margin: 0;
+    }
+
+    #calc-cub-ba .ccb-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+      #calc-cub-ba .ccb-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    #calc-cub-ba .ccb-card {
+      background: var(--ccb-card);
+      border: 1px solid var(--ccb-border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    #calc-cub-ba .ccb-card h4 {
+      font-size: 1.1rem;
+      margin: 0 0 1.2rem 0;
+      padding-bottom: 0.7rem;
+      border-bottom: 1px solid var(--ccb-border);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    #calc-cub-ba .ccb-group {
+      margin-bottom: 1.15rem;
+    }
+
+    #calc-cub-ba label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--ccb-muted);
+      margin-bottom: 0.35rem;
+      font-weight: 500;
+    }
+
+    #calc-cub-ba input, #calc-cub-ba select {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      background: var(--ccb-bg);
+      border: 1px solid var(--ccb-border);
+      border-radius: 8px;
+      color: var(--ccb-text);
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    #calc-cub-ba input:focus, #calc-cub-ba select:focus {
+      outline: none;
+      border-color: var(--ccb-primary);
+    }
+
+    #calc-cub-ba .ccb-hint {
+      font-size: 0.76rem;
+      color: var(--ccb-muted);
+      margin-top: 0.28rem;
+      display: block;
+    }
+
+    #calc-cub-ba .ccb-result {
+      background: var(--ccb-bg);
+      border: 1px solid var(--ccb-border);
+      border-radius: 10px;
+      padding: 1.1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    #calc-cub-ba .ccb-result.highlight {
+      background: var(--ccb-accent-bg);
+      border-color: var(--ccb-primary);
+    }
+
+    #calc-cub-ba .ccb-res-label {
+      font-size: 0.8rem;
+      color: var(--ccb-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    #calc-cub-ba .ccb-res-value {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #fff;
+      margin-top: 0.15rem;
+    }
+
+    #calc-cub-ba .ccb-result.highlight .ccb-res-value {
+      color: var(--ccb-primary);
+    }
+
+    #calc-cub-ba .ccb-res-sub {
+      font-size: 0.8rem;
+      color: var(--ccb-muted);
+      margin-top: 0.2rem;
+    }
+
+    #calc-cub-ba .ccb-breakdown {
+      margin-top: 1rem;
+      font-size: 0.85rem;
+    }
+
+    #calc-cub-ba .ccb-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      border-bottom: 1px dashed var(--ccb-border);
+    }
+
+    #calc-cub-ba .ccb-row:last-child {
+      border-bottom: none;
+    }
+
+    #calc-cub-ba .ccb-note {
+      text-align: center;
+      margin-top: 1.25rem;
+      font-size: 0.76rem;
+      color: var(--ccb-muted);
+    }
+  </style>
+
+  <div class="ccb-header">
+    <h3>Simulador de Obra & Projetos — Alto Padrão (BA)</h3>
+    <p>Estimativa baseada no CUB/m² Residencial Unifamiliar Alto (R1-A) • Sinduscon-BA</p>
+  </div>
+
+  <div class="ccb-grid">
+    <div class="ccb-card">
+      <h4>Parâmetros da Residência</h4>
+
+      <div class="ccb-group">
+        <label for="ccb-area">Área Construída Total (m²)</label>
+        <input type="number" id="ccb-area" value="350" min="1" step="1">
+        <span class="ccb-hint">Áreas cobertas + equivalentes (varandas/garagem).</span>
+      </div>
+
+      <div class="ccb-group">
+        <label for="ccb-regime">Regime Tributário CUB-BA (R1-A)</label>
+        <select id="ccb-regime">
+          <option value="3366.05">Sem Desoneração — R$ 3.366,05/m²</option>
+          <option value="3192.88">Com Desoneração — R$ 3.192,88/m²</option>
+          <option value="custom">Valor Personalizado (Manual)</option>
+        </select>
+      </div>
+
+      <div class="ccb-group">
+        <label for="ccb-cub">Valor Base CUB R1-A (R$/m²)</label>
+        <input type="number" id="ccb-cub" value="3366.05" step="0.01" min="0">
+        <span class="ccb-hint">Ref. Sinduscon-BA. Editável conforme atualização mensal.</span>
+      </div>
+
+      <div class="ccb-group">
+        <label for="ccb-fator">Fator de Acabamento / Complexidade</label>
+        <select id="ccb-fator">
+          <option value="1.00">1,00x — Padrão R1-A Base (CUB Puro)</option>
+          <option value="1.15" selected>1,15x — Alto Padrão (Inclui fundação e extras)</option>
+          <option value="1.30">1,30x — Luxo / Arquitetura Autoral (Vãos livres, automação)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="ccb-card">
+      <h4>Resumo Financeiro Estimado</h4>
+
+      <div class="ccb-result">
+        <div class="ccb-res-label">Custo Estimado da Obra</div>
+        <div class="ccb-res-value" id="ccb-res-obra">R$ 0,00</div>
+        <div class="ccb-res-sub" id="ccb-res-obra-m2">Custo efetivo: R$ 0,00 / m²</div>
+      </div>
+
+      <div class="ccb-result highlight">
+        <div class="ccb-res-label">Investimento em Projetos (3,0%)</div>
+        <div class="ccb-res-value" id="ccb-res-proj">R$ 0,00</div>
+        <div class="ccb-res-sub" id="ccb-res-proj-m2">Equivalente a R$ 0,00 / m²</div>
+      </div>
+
+      <div class="ccb-result">
+        <div class="ccb-res-label">Investimento Total (Obra + Projetos)</div>
+        <div class="ccb-res-value" id="ccb-res-total">R$ 0,00</div>
+      </div>
+
+      <div class="ccb-breakdown">
+        <div class="ccb-row">
+          <span>CUB-BA Base (1,00x):</span>
+          <strong id="ccb-det-base">R$ 0,00</strong>
+        </div>
+        <div class="ccb-row">
+          <span>Complementos (<span id="ccb-det-fator">1,15x</span>):</span>
+          <strong id="ccb-det-comp">R$ 0,00</strong>
+        </div>
+        <div class="ccb-row">
+          <span>Projetos (3% sobre obra):</span>
+          <strong id="ccb-det-proj">R$ 0,00</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ccb-note">
+    Base de cálculo: Sinduscon-BA (CUB/m² - NBR 12.721). Valores estimativos para estudo de viabilidade.
+  </div>
+
+  <script>
+    (function() {
+      const root = document.getElementById('calc-cub-ba');
+      const areaInput = root.querySelector('#ccb-area');
+      const regimeSelect = root.querySelector('#ccb-regime');
+      const cubInput = root.querySelector('#ccb-cub');
+      const fatorSelect = root.querySelector('#ccb-fator');
+
+      const formatBRL = (val) => val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+      function calcular() {
+        const area = Math.max(0, parseFloat(areaInput.value) || 0);
+        const cub = Math.max(0, parseFloat(cubInput.value) || 0);
+        const fator = parseFloat(fatorSelect.value) || 1;
+
+        const base = area * cub;
+        const obra = base * fator;
+        const comp = obra - base;
+        const proj = obra * 0.03;
+        const total = obra + proj;
+
+        root.querySelector('#ccb-res-obra').textContent = formatBRL(obra);
+        root.querySelector('#ccb-res-obra-m2').textContent = `Custo efetivo: ${formatBRL(area > 0 ? obra / area : 0)} / m²`;
+
+        root.querySelector('#ccb-res-proj').textContent = formatBRL(proj);
+        root.querySelector('#ccb-res-proj-m2').textContent = `Equivalente a ${formatBRL(area > 0 ? proj / area : 0)} / m²`;
+
+        root.querySelector('#ccb-res-total').textContent = formatBRL(total);
+        root.querySelector('#ccb-det-base').textContent = formatBRL(base);
+        root.querySelector('#ccb-det-fator').textContent = `${fator.toFixed(2).replace('.', ',')}x`;
+        root.querySelector('#ccb-det-comp').textContent = formatBRL(comp);
+        root.querySelector('#ccb-det-proj').textContent = formatBRL(proj);
+      }
+
+      regimeSelect.addEventListener('change', (e) => {
+        if (e.target.value !== 'custom') cubInput.value = e.target.value;
+        calcular();
+      });
+
+      cubInput.addEventListener('input', () => {
+        regimeSelect.value = 'custom';
+        calcular();
+      });
+
+      areaInput.addEventListener('input', calcular);
+      fatorSelect.addEventListener('change', calcular);
+
+      calcular();
+    })();
+  </script>
 </div>
+<!-- FIM DA CALCULADORA CUB-BA -->
+
 
 <script>
   function calcular() {
