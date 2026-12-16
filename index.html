@@ -18,7 +18,7 @@
 <!-- ============ CABEÇALHO ============ Logo, menu (some no celular) e botão do WhatsApp. -->
 <header><div class="wrap">
   <a class="logo" href="#topo">Falcão<span>.</span> Arquitetura</a>
-  <nav><a href="#servicos">Serviços</a><a href="#projetos">Projetos</a><a href="#execucao">Execução</a><a href="#regularizacao">Regularização</a><a href="#processo">Como trabalhamos</a><a href="#contato">Contato</a></nav>
+  <nav><a href="#servicos">Serviços</a><a href="#projetos">Projetos</a><a href="#execucao">Execução</a><a href="#regularizacao">Regularização</a><a href="#processo">Como trabalhamos</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></nav>
   <a class="btn sm" data-wa href="#contato">WhatsApp</a>
 </div></header>
 
@@ -87,7 +87,10 @@
     <div class="card"><div class="n">GESTÃO</div><h3>Orçamento e cronograma</h3><p>Quantitativos, custos e prazos da obra, com compatibilização entre os projetos.</p></div>
   </div>
   <p class="note">As exigências variam conforme o município, o tipo e a área da obra. Conte o seu caso e indicamos quais projetos são necessários.</p>
-  <a class="btn" data-wa href="#contato">Pedir orçamento no WhatsApp</a>
+  <div class="actions">
+    <a class="btn" data-wa href="#contato">Pedir orçamento no WhatsApp</a>
+    <a class="btn alt" href="#orcamento">Simular o custo da obra</a>
+  </div>
 </div></section>
 
 
@@ -108,279 +111,63 @@
   <a class="btn" data-wa href="#contato">Tirar dúvidas no WhatsApp</a>
 </div></section>
 
-<!-- ============ calculadora de orçamento ============ valor por metro quadrado -->
-<!-- INÍCIO DA CALCULADORA CUB BA -->
-<div id="calc-cub-ba">
-  <style>
-    #calc-cub-ba {
-      --ccb-bg: #0f172a;
-      --ccb-card: #1e293b;
-      --ccb-border: #334155;
-      --ccb-primary: #d4af37;
-      --ccb-text: #f8fafc;
-      --ccb-muted: #94a3b8;
-      --ccb-accent-bg: rgba(212, 175, 55, 0.1);
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background-color: var(--ccb-bg);
-      color: var(--ccb-text);
-      line-height: 1.5;
-      padding: 2rem 1.5rem;
-      border-radius: 16px;
-      max-width: 940px;
-      margin: 2rem auto;
-      box-sizing: border-box;
-      border: 1px solid var(--ccb-border);
-    }
-    #calc-cub-ba *, #calc-cub-ba *::before, #calc-cub-ba *::after { box-sizing: border-box; }
-    #calc-cub-ba .ccb-header { text-align: center; margin-bottom: 2rem; }
-    #calc-cub-ba .ccb-header h3 { font-size: 1.65rem; font-weight: 700; color: var(--ccb-primary); margin: 0 0 0.4rem 0; }
-    #calc-cub-ba .ccb-header p { color: var(--ccb-muted); font-size: 0.92rem; margin: 0; }
-    #calc-cub-ba .ccb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-    @media (max-width: 768px) { #calc-cub-ba .ccb-grid { grid-template-columns: 1fr; } }
-    #calc-cub-ba .ccb-card {
-      background: var(--ccb-card);
-      border: 1px solid var(--ccb-border);
-      border-radius: 12px;
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    #calc-cub-ba .ccb-card h4 {
-      font-size: 1.1rem;
-      margin: 0 0 1.2rem 0;
-      padding-bottom: 0.7rem;
-      border-bottom: 1px solid var(--ccb-border);
-      color: #fff;
-      font-weight: 600;
-    }
-    #calc-cub-ba .ccb-group { margin-bottom: 1.1rem; }
-    #calc-cub-ba .ccb-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
-    @media (max-width: 480px) { #calc-cub-ba .ccb-row-2 { grid-template-columns: 1fr; } }
-    #calc-cub-ba label { display: block; font-size: 0.84rem; color: var(--ccb-muted); margin-bottom: 0.35rem; font-weight: 500; }
-    #calc-cub-ba input, #calc-cub-ba select {
-      width: 100%;
-      padding: 0.68rem 0.85rem;
-      background-color: var(--ccb-bg);
-      border: 1px solid var(--ccb-border);
-      border-radius: 8px;
-      color: var(--ccb-text);
-      font-size: 0.95rem;
-      outline: none;
-    }
-    #calc-cub-ba input:focus, #calc-cub-ba select:focus { border-color: var(--ccb-primary); }
-    #calc-cub-ba .ccb-hint { display: block; font-size: 0.74rem; color: var(--ccb-muted); margin-top: 0.25rem; }
-    #calc-cub-ba .ccb-res-box {
-      background: var(--ccb-bg);
-      border: 1px solid var(--ccb-border);
-      border-radius: 10px;
-      padding: 0.85rem 1rem;
-      margin-bottom: 0.8rem;
-    }
-    #calc-cub-ba .ccb-res-box.highlight { background: var(--ccb-accent-bg); border-color: var(--ccb-primary); }
-    #calc-cub-ba .ccb-res-title { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ccb-muted); margin-bottom: 0.15rem; }
-    #calc-cub-ba .ccb-res-value { font-size: 1.4rem; font-weight: 700; color: #fff; }
-    #calc-cub-ba .ccb-res-box.highlight .ccb-res-value { color: var(--ccb-primary); font-size: 1.6rem; }
-    #calc-cub-ba .ccb-res-sub { font-size: 0.78rem; color: var(--ccb-muted); margin-top: 0.1rem; }
-    #calc-cub-ba .ccb-chart-wrap {
-      margin-top: 0.6rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--ccb-border);
-      display: flex;
-      align-items: center;
-      gap: 1.2rem;
-    }
-    @media (max-width: 480px) { #calc-cub-ba .ccb-chart-wrap { flex-direction: column; } }
-    #calc-cub-ba .ccb-donut {
-      width: 118px;
-      height: 118px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: conic-gradient(#38bdf8 0% 84.4%, #10b981 84.4% 97.1%, #d4af37 97.1% 100%);
-    }
-    #calc-cub-ba .ccb-donut-hole {
-      width: 82px;
-      height: 82px;
-      border-radius: 50%;
-      background: var(--ccb-card);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-    }
-    #calc-cub-ba .ccb-donut-hole span { font-size: 0.66rem; text-transform: uppercase; color: var(--ccb-muted); }
-    #calc-cub-ba .ccb-donut-hole strong { font-size: 0.92rem; color: var(--ccb-primary); }
-    #calc-cub-ba .ccb-legend { flex: 1; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.8rem; }
-    #calc-cub-ba .ccb-legend-top { display: flex; align-items: center; gap: 0.45rem; color: var(--ccb-muted); }
-    #calc-cub-ba .ccb-legend-val { padding-left: 0.9rem; color: var(--ccb-text); font-weight: 600; }
-    #calc-cub-ba .ccb-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-    #calc-cub-ba .ccb-footnote { font-size: 0.74rem; color: var(--ccb-muted); margin-top: 1rem; line-height: 1.4; }
-  </style>
 
-  <div class="ccb-header">
-    <h3>Simulador de Obra &amp; Projetos — Alto Padrão (BA)</h3>
-    <p>Estimativa baseada no CUB/m² Residencial Unifamiliar Alto (R1-A) • Sinduscon-BA</p>
-  </div>
-
-  <div class="ccb-grid">
-    <div class="ccb-card">
-      <div>
-        <h4>Parâmetros da Residência</h4>
-        <div class="ccb-group">
-          <label for="ccb-area">Área Construída Total (m²)</label>
-          <input type="number" id="ccb-area" value="350" min="1" step="1">
-          <span class="ccb-hint">Áreas cobertas + equivalentes (varandas/garagem).</span>
+<!-- ============ SIMULADOR DE ORÇAMENTO ============
+     Estimativa de custo pelo CUB/m² do Sinduscon-BA (residência unifamiliar alto padrão, R1-A).
+     Os valores do CUB e as regras de cálculo ficam no js/main.js (item 9). As opções dos campos
+     "Regime" e "Fator" são criadas por lá. -->
+<section id="orcamento" class="no-top"><div class="wrap">
+  <div class="eyebrow">Simulador de orçamento</div>
+  <h2>Quanto custa construir sua casa?</h2>
+  <div class="calc">
+    <div class="panel">
+      <h3 class="calc-title">Parâmetros da residência</h3>
+      <div class="field">
+        <label for="calc-area">Área construída total (m²)</label>
+        <input type="number" id="calc-area" value="350" min="1" step="1" inputmode="decimal">
+        <small>Áreas cobertas e equivalentes (varandas e garagem).</small>
+      </div>
+      <div class="field">
+        <label for="calc-regime">Regime tributário do CUB-BA (R1-A)</label>
+        <select id="calc-regime"></select>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="calc-cub">Valor base do CUB (R$/m²)</label>
+          <input type="number" id="calc-cub" min="1" step="0.01" inputmode="decimal">
+          <small>Editável conforme o mês.</small>
         </div>
-        <div class="ccb-group">
-          <label for="ccb-regime">Regime Tributário CUB-BA (R1-A)</label>
-          <select id="ccb-regime">
-            <option value="3366.05" selected>Sem Desoneração — R$ 3.366,05/m²</option>
-            <option value="3192.88">Com Desoneração — R$ 3.192,88/m²</option>
-            <option value="manual">Valor Personalizado (Manual)</option>
-          </select>
-        </div>
-        <div class="ccb-row-2">
-          <div class="ccb-group">
-            <label for="ccb-cub">Valor Base CUB (R$/m²)</label>
-            <input type="number" id="ccb-cub" value="3366.05" min="1" step="0.01">
-            <span class="ccb-hint">Editável conforme mês.</span>
-          </div>
-          <div class="ccb-group">
-            <label for="ccb-taxa-proj">Taxa de Projetos (%)</label>
-            <input type="number" id="ccb-taxa-proj" value="3" min="0" max="100" step="0.1">
-            <span class="ccb-hint">% sobre o custo da obra (varia entre 1 e 6%).</span>
-          </div>
-        </div>
-        <div class="ccb-group" style="margin-bottom:0;">
-          <label for="ccb-fator">Fator de Acabamento / Complexidade</label>
-          <select id="ccb-fator">
-            <option value="1.00">1,00x — Padrão R1-A Base (CUB Puro)</option>
-            <option value="1.15" selected>1,15x — Alto Padrão (Inclui fundação e extras)</option>
-            <option value="1.30">1,30x — Luxo / Arquitetura Autoral (Vãos livres, automação)</option>
-          </select>
+        <div class="field">
+          <label for="calc-taxa">Taxa de projetos (%)</label>
+          <input type="number" id="calc-taxa" value="3" min="0" max="100" step="0.1" inputmode="decimal">
+          <small>Sobre o custo da obra (costuma variar de 1 a 6%).</small>
         </div>
       </div>
-      <div class="ccb-footnote">* Nota técnica (NBR 12.721): O CUB básico não contempla fundações especiais, muros, piscinas, paisagismo, elevadores e projetos.</div>
+      <div class="field">
+        <label for="calc-fator">Fator de acabamento e complexidade</label>
+        <select id="calc-fator"></select>
+      </div>
+      <p class="calc-foot">* Nota técnica (NBR 12.721): o CUB básico não contempla fundações especiais, muros, piscinas, paisagismo, elevadores e projetos.</p>
     </div>
 
-    <div class="ccb-card">
-      <div>
-        <h4>Resumo Financeiro Estimado</h4>
-        <div class="ccb-res-box">
-          <div class="ccb-res-title">Custo Estimado da Obra</div>
-          <div class="ccb-res-value" id="ccb-val-obra">R$ 0,00</div>
-          <div class="ccb-res-sub" id="ccb-m2-obra">Custo efetivo: R$ 0,00 / m²</div>
-        </div>
-        <div class="ccb-res-box">
-          <div class="ccb-res-title">Investimento em Projetos (<span id="ccb-label-taxa">3%</span>)</div>
-          <div class="ccb-res-value" id="ccb-val-proj">R$ 0,00</div>
-          <div class="ccb-res-sub" id="ccb-m2-proj">Equivalente a R$ 0,00 / m²</div>
-        </div>
-        <div class="ccb-res-box highlight">
-          <div class="ccb-res-title">Investimento Total (Obra + Projetos)</div>
-          <div class="ccb-res-value" id="ccb-val-total">R$ 0,00</div>
-        </div>
-        <div class="ccb-chart-wrap">
-          <div class="ccb-donut" id="ccb-donut">
-            <div class="ccb-donut-hole">
-              <span>Projetos</span>
-              <strong id="ccb-donut-pct">2,9%</strong>
-            </div>
-          </div>
-          <div class="ccb-legend">
-            <div>
-              <div class="ccb-legend-top"><i class="ccb-dot" style="background:#38bdf8;"></i>CUB-BA Base (1,00x)</div>
-              <div class="ccb-legend-val" id="ccb-leg-base">R$ 0,00 (0%)</div>
-            </div>
-            <div>
-              <div class="ccb-legend-top"><i class="ccb-dot" style="background:#10b981;"></i>Complementos (<span id="ccb-leg-fator">1,15x</span>)</div>
-              <div class="ccb-legend-val" id="ccb-leg-extra">R$ 0,00 (0%)</div>
-            </div>
-            <div>
-              <div class="ccb-legend-top"><i class="ccb-dot" style="background:#d4af37;"></i>Projetos (<span id="ccb-leg-taxa">3%</span>)</div>
-              <div class="ccb-legend-val" id="ccb-leg-proj">R$ 0,00 (0%)</div>
-            </div>
-          </div>
-        </div>
+    <div class="panel" aria-live="polite">
+      <h3 class="calc-title">Resumo financeiro estimado</h3>
+      <div class="calc-box"><small>Custo estimado da obra</small><strong id="calc-obra">R$ 0,00</strong><span id="calc-obra-m2">Custo efetivo: R$ 0,00 / m²</span></div>
+      <div class="calc-box"><small>Investimento em projetos (<span id="calc-label-taxa">3%</span>)</small><strong id="calc-proj">R$ 0,00</strong><span id="calc-proj-m2">Equivalente a R$ 0,00 / m²</span></div>
+      <div class="calc-box total"><small>Investimento total (obra + projetos)</small><strong id="calc-total">R$ 0,00</strong></div>
+      <div class="calc-chart">
+        <div class="donut" id="calc-donut"><div class="donut-label"><small>Projetos</small><strong id="calc-pct">0%</strong></div></div>
+        <ul class="legend">
+          <li><span class="dot dot-base"></span>CUB-BA base (1,00x)<b id="calc-leg-base"></b></li>
+          <li><span class="dot dot-extra"></span>Complementos (<span id="calc-leg-fator">1,15x</span>)<b id="calc-leg-extra"></b></li>
+          <li><span class="dot dot-proj"></span>Projetos (<span id="calc-leg-taxa">3%</span>)<b id="calc-leg-proj"></b></li>
+        </ul>
       </div>
-      <div class="ccb-footnote">Base de cálculo: Sinduscon-BA (CUB/m² - NBR 12.721). Valores estimativos para estudo de viabilidade.</div>
+      <a class="btn" id="calc-wa" data-wa href="#contato">Pedir orçamento detalhado no WhatsApp</a>
+      <p class="calc-foot">Base de cálculo: Sinduscon-BA (CUB/m², NBR 12.721). Os valores do CUB mudam todo mês e esta é apenas uma estimativa para estudo de viabilidade, não um orçamento.</p>
     </div>
   </div>
-  <script>
-    (function () {
-      const elArea = document.getElementById('ccb-area');
-      const elRegime = document.getElementById('ccb-regime');
-      const elCub = document.getElementById('ccb-cub');
-      const elTaxaProj = document.getElementById('ccb-taxa-proj');
-      const elFator = document.getElementById('ccb-fator');
-      const elDonut = document.getElementById('ccb-donut');
-
-      const fmtBRL = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-      const fmtPct = (v) => v.toFixed(1).replace('.', ',') + '%';
-
-      function calcular() {
-        const area = Math.max(0, parseFloat(elArea.value) || 0);
-        const cub = Math.max(0, parseFloat(elCub.value) || 0);
-        const taxaProj = Math.max(0, parseFloat(elTaxaProj.value) || 0);
-        const fator = parseFloat(elFator.value) || 1;
-
-        const custoBase = area * cub;
-        const custoObra = custoBase * fator;
-        const custoExtras = Math.max(0, custoObra - custoBase);
-        const custoProjetos = custoObra * (taxaProj / 100);
-        const custoTotal = custoObra + custoProjetos;
-
-        const m2Obra = area > 0 ? custoObra / area : 0;
-        const m2Proj = area > 0 ? custoProjetos / area : 0;
-
-        document.getElementById('ccb-val-obra').textContent = fmtBRL(custoObra);
-        document.getElementById('ccb-m2-obra').textContent = 'Custo efetivo: ' + fmtBRL(m2Obra) + ' / m²';
-        document.getElementById('ccb-label-taxa').textContent = taxaProj.toString().replace('.', ',') + '%';
-        document.getElementById('ccb-val-proj').textContent = fmtBRL(custoProjetos);
-        document.getElementById('ccb-m2-proj').textContent = 'Equivalente a ' + fmtBRL(m2Proj) + ' / m²';
-        document.getElementById('ccb-val-total').textContent = fmtBRL(custoTotal);
-
-        const pctBase = custoTotal > 0 ? (custoBase / custoTotal) * 100 : 0;
-        const pctExtra = custoTotal > 0 ? (custoExtras / custoTotal) * 100 : 0;
-        const pctProj = custoTotal > 0 ? (custoProjetos / custoTotal) * 100 : 0;
-
-        const stop1 = pctBase.toFixed(2);
-        const stop2 = (pctBase + pctExtra).toFixed(2);
-        elDonut.style.background = `conic-gradient(#38bdf8 0% ${stop1}%, #10b981 ${stop1}% ${stop2}%, #d4af37 ${stop2}% 100%)`;
-
-        document.getElementById('ccb-donut-pct').textContent = fmtPct(pctProj);
-        document.getElementById('ccb-leg-fator').textContent = fator.toFixed(2).replace('.', ',') + 'x';
-        document.getElementById('ccb-leg-taxa').textContent = taxaProj.toString().replace('.', ',') + '%';
-        document.getElementById('ccb-leg-base').textContent = fmtBRL(custoBase) + ' (' + fmtPct(pctBase) + ')';
-        document.getElementById('ccb-leg-extra').textContent = fmtBRL(custoExtras) + ' (' + fmtPct(pctExtra) + ')';
-        document.getElementById('ccb-leg-proj').textContent = fmtBRL(custoProjetos) + ' (' + fmtPct(pctProj) + ')';
-      }
-
-      elRegime.addEventListener('change', function () {
-        if (this.value !== 'manual') elCub.value = this.value;
-        calcular();
-      });
-
-      elCub.addEventListener('input', function () {
-        elRegime.value = 'manual';
-        calcular();
-      });
-
-      [elArea, elTaxaProj, elFator].forEach((el) => {
-        el.addEventListener('input', calcular);
-        el.addEventListener('change', calcular);
-      });
-
-      calcular();
-    })();
-  </script>
-</div>
-<!-- FIM DA CALCULADORA CUB BA -->
-
+</div></section>
 
 
 <!-- ============ COMO TRABALHAMOS ============ As 4 etapas do atendimento. -->
@@ -392,6 +179,38 @@
     <div class="step"><b>2. Projeto</b><span>Estudo preliminar, ajustes e projeto executivo.</span></div>
     <div class="step"><b>3. Aprovação</b><span>Documentação e encaminhamentos necessários.</span></div>
     <div class="step"><b>4. Obra</b><span>Projetos complementares e acompanhamento para o projeto sair como foi pensado.</span></div>
+  </div>
+</div></section>
+
+
+<!-- ============ SOBRE E CURRÍCULO ============
+     Quem sou e a linha do tempo da formação. Para incluir um item no currículo, copie um <li> da lista. -->
+<section id="sobre" class="no-top"><div class="wrap">
+  <div class="eyebrow">Quem sou</div>
+  <h2>Felipe Falcão, arquiteto e urbanista.</h2>
+  <div class="about">
+    <div class="panel about-text">
+      <!-- Foto: começa com um avatar provisório. Para usar a sua, coloque images/perfil.jpg (veja o README). -->
+      <div class="who">
+        <div class="avatar"><img id="aboutPhoto" src="images/avatar-provisorio.svg" alt="Foto de Felipe Falcão" width="132" height="132"></div>
+        <div><b>Felipe Edgard Silva Falcão</b><span>Arquiteto e urbanista<br>CAU/BA A70121-1</span></div>
+      </div>
+      <p>Sou arquiteto e urbanista formado pela Universidade Federal da Bahia (UFBA) em 2011 e também formado em Ciência da Computação pela Estácio.</p>
+      <p>Trabalho com construção desde os 16 anos. Em 1996 e 1997 estudei nos Estados Unidos. Participei da Bienal José Miguel Aroztegui, concurso estudantil íbero-americano de arquitetura bioclimática promovido pela ANTAC.</p>
+      <p>Hoje atendo em Ilhéus e região com projetos, execução de obras e regularização de imóveis.</p>
+      <a class="btn" data-wa href="#contato">Converse comigo no WhatsApp</a>
+    </div>
+    <div class="panel">
+      <h3 class="cv-title">Currículo</h3>
+      <ul class="cv">
+        <li><time>Desde os 16 anos</time><b>Construção civil</b><span>Mais de 30 anos de atuação no setor.</span></li>
+        <li><time>1996 – 1997</time><b>Estudos nos Estados Unidos</b></li>
+        <li><time>2011</time><b>Arquitetura e Urbanismo</b><span>Universidade Federal da Bahia (UFBA)</span></li>
+        <li><time>Graduação</time><b>Ciência da Computação</b><span>Estácio</span></li>
+        <li><time>Concurso</time><b>Bienal José Miguel Aroztegui</b><span>Concurso estudantil íbero-americano de arquitetura bioclimática</span></li>
+        <li><time>Registro profissional</time><b>CAU/BA A70121-1</b><span>Arquiteto e urbanista</span></li>
+      </ul>
+    </div>
   </div>
 </div></section>
 
@@ -427,11 +246,14 @@
 
 
 <!-- ============ VÍDEOS DO YOUTUBE ============
-     Toca a lista de envios do canal @roftwo. Para outro canal ou playlist, troque o código em list=... -->
+     Tela de vídeo centralizada e proporcional (16:9) em qualquer tamanho de tela.
+     Para trocar o vídeo, mude o código depois de /embed/ (o trecho entre /embed/ e o "?"). -->
 <section id="videos" class="no-top"><div class="wrap">
   <div class="eyebrow">Canal no YouTube</div>
   <h2>Veja os vídeos de alguns de nossos projetos.</h2>
-  <iframe width="560" height="315" src="https://www.youtube.com/embed/VF1bPVOPfZ4?si=TCQcN--Y1Ce_pvXz" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <div class="vtv"><div class="vscreen">
+    <iframe src="https://www.youtube.com/embed/VF1bPVOPfZ4?si=TCQcN--Y1Ce_pvXz&amp;rel=0" title="Vídeo do canal Felipe Falcão no YouTube" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div></div>
   <p class="vlink">Se o vídeo não carregar, <a href="https://www.youtube.com/@roftwo" target="_blank" rel="noopener">abra o canal no YouTube</a>.</p>
 </div></section>
 
