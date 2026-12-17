@@ -9,6 +9,9 @@ No GitHub este script roda sozinho a cada envio de arquivos
 (veja .github/workflows/publicar.yml). Para rodar no seu computador:
     python3 tools/gerar-manifesto.py
 
+FOTO DA SEÇÃO "QUEM SOU": salve a sua foto como images/perfil.jpg (ou perfil.png, perfil.webp).
+Enquanto ela não existir, o site mostra o avatar provisório (images/avatar-provisorio.svg).
+
 COMO NOMEAR AS FOTOS (o nome do arquivo vira a legenda):
     "Residencial - Casa com piscina.jpg"   -> categoria "Residencial", legenda "Casa com piscina"
     "Casa com piscina.jpg"                 -> categoria padrão do grupo, legenda "Casa com piscina"
@@ -54,6 +57,8 @@ def main():
             continue
         for nome in sorted(os.listdir(pasta), key=ordem_natural):
             if not nome.lower().endswith(EXTENSOES):
+                if not nome.startswith("."):
+                    print("AVISO: ignorado (formato não suportado, use JPG, PNG, WebP, AVIF ou GIF): %s/%s" % (grupo, nome))
                 continue
             categoria, legenda = descrever(nome, categoria_padrao)
             fotos.append({
@@ -63,12 +68,20 @@ def main():
                 "cap": legenda,
             })
 
+    # foto da seção "Quem sou": images/perfil.jpg (ou .png/.webp/...). Sem ela, o site usa o avatar provisório.
+    perfil = None
+    for ext in EXTENSOES:
+        if os.path.isfile(os.path.join(PASTA_IMAGENS, "perfil" + ext)):
+            perfil = "images/perfil" + ext
+            break
+
     saida = os.path.join(PASTA_IMAGENS, "manifest.js")
     with open(saida, "w", encoding="utf-8") as f:
         f.write("// ARQUIVO GERADO AUTOMATICAMENTE por tools/gerar-manifesto.py. Não edite à mão.\n")
         f.write("window.FOTOS = ")
         json.dump(fotos, f, ensure_ascii=False, indent=1)
         f.write(";\n")
+        f.write("window.FOTO_PERFIL = %s;\n" % json.dumps(perfil))
 
     resumo = ", ".join("%s: %d" % (g, sum(1 for x in fotos if x["group"] == g)) for g in GRUPOS)
     print("manifest.js gerado com %d fotos (%s)" % (len(fotos), resumo))

@@ -24,8 +24,8 @@
 
 
 <!-- ============ INÍCIO (HERO) ============
-     A foto do topo vem de images/hero.jpg (variável --img no atributo style). -->
-<div class="hero" id="topo" style="--img:url(images/hero.jpg)"><div class="wrap">
+     A foto do topo é images/hero.jpg (definida em css/style.css, parte 6). -->
+<div class="hero" id="topo"><div class="wrap">
   <div class="eyebrow">Arquitetura em Ilhéus · Bahia</div>
   <h1>Espaços pensados para a sua vida.</h1>
   <p>Projetos residenciais, comerciais e de interiores com design contemporâneo, funcionalidade e identidade, do primeiro traço à obra entregue.</p>
@@ -113,29 +113,21 @@
 
 
 <!-- ============ SIMULADOR DE ORÇAMENTO ============
-     Estimativa de custo pelo CUB/m² do Sinduscon-BA (residência unifamiliar alto padrão, R1-A).
+     Estimativa de custo pelo CUB/m² do Sinduscon-BA (sem desoneração), para residencial (unifamiliar e
+     multifamiliar) e comercial, nos padrões baixo, normal e alto.
      Os valores do CUB e as regras de cálculo ficam no js/main.js (item 9). As opções dos campos
-     "Regime" e "Fator" são criadas por lá. -->
+     "Tipo", "Projeto-padrão", "Padrão" e "Fator" são criadas por lá. -->
 <section id="orcamento" class="no-top"><div class="wrap">
   <div class="eyebrow">Simulador de orçamento</div>
   <h2>Quanto custa construir sua casa?</h2>
   <div class="calc">
     <div class="panel">
       <h3 class="calc-title">Parâmetros da residência</h3>
-      <div class="field">
-        <label for="calc-area">Área construída total (m²)</label>
-        <input type="number" id="calc-area" value="350" min="1" step="1" inputmode="decimal">
-        <small>Áreas cobertas e equivalentes (varandas e garagem).</small>
-      </div>
-      <div class="field">
-        <label for="calc-regime">Regime tributário do CUB-BA (R1-A)</label>
-        <select id="calc-regime"></select>
-      </div>
       <div class="field-row">
         <div class="field">
-          <label for="calc-cub">Valor base do CUB (R$/m²)</label>
-          <input type="number" id="calc-cub" min="1" step="0.01" inputmode="decimal">
-          <small>Editável conforme o mês.</small>
+          <label for="calc-area">Área construída (m²)</label>
+          <input type="number" id="calc-area" value="350" min="1" step="1" inputmode="decimal">
+          <small>Áreas cobertas e equivalentes (varandas e garagem).</small>
         </div>
         <div class="field">
           <label for="calc-taxa">Taxa de projetos (%)</label>
@@ -143,6 +135,25 @@
           <small>Sobre o custo da obra (costuma variar de 1 a 6%).</small>
         </div>
       </div>
+      <div class="field">
+        <label for="calc-tipo">Tipo de edificação</label>
+        <select id="calc-tipo"></select>
+      </div>
+      <div class="field">
+        <label for="calc-projeto">Projeto-padrão do CUB</label>
+        <select id="calc-projeto"></select>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="calc-padrao">Padrão de acabamento</label>
+          <select id="calc-padrao"></select>
+        </div>
+        <div class="field">
+          <label for="calc-cub">Valor base do CUB (R$/m²)</label>
+          <input type="number" id="calc-cub" min="1" step="0.01" inputmode="decimal">
+        </div>
+      </div>
+      <p class="calc-ref" id="calc-cub-ref">Editável conforme o mês.</p>
       <div class="field">
         <label for="calc-fator">Fator de acabamento e complexidade</label>
         <select id="calc-fator"></select>
@@ -164,7 +175,7 @@
         </ul>
       </div>
       <a class="btn" id="calc-wa" data-wa href="#contato">Pedir orçamento detalhado no WhatsApp</a>
-      <p class="calc-foot">Base de cálculo: Sinduscon-BA (CUB/m², NBR 12.721). Os valores do CUB mudam todo mês e esta é apenas uma estimativa para estudo de viabilidade, não um orçamento.</p>
+      <p class="calc-foot">Base de cálculo: Sinduscon-BA (CUB/m², NBR 12.721, sem desoneração). Os valores do CUB mudam todo mês e esta é apenas uma estimativa para estudo de viabilidade, não um orçamento.</p>
     </div>
   </div>
 </div></section>

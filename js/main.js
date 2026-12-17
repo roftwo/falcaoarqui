@@ -5,6 +5,7 @@
     2. Fotos do site e utilidades        6. Animação de entrada e menu ativo
     3. Foto ampliada (lightbox)          7. Projetos em movimento (tela cheia)
     4. Projetos: carrossel 3D            8. Alinhamento do grid
+                                         9. Simulador de orçamento
    As fotos vêm de images/manifest.js (gerado sozinho a partir das pastas de imagens) e
    alimentam o carrossel, a galeria em grade, a foto ampliada e a seção em movimento.
    ========================================================================== */
@@ -61,6 +62,10 @@ var galleryBox = document.getElementById("grid");
   figure.appendChild(label);
   galleryBox.appendChild(figure);
 });
+
+// Foto da seção "Quem sou": usa images/perfil.jpg (ou .png/.webp) se existir; senão, fica o avatar provisório
+var profilePhoto = document.getElementById("aboutPhoto");
+if (profilePhoto && window.FOTO_PERFIL) profilePhoto.src = photoUrl(window.FOTO_PERFIL);
 
 // Lista com todas as fotos do site (as figuras criadas acima)
 var allShots = [].slice.call(document.querySelectorAll(".shot"));
@@ -301,7 +306,7 @@ document.addEventListener("keydown", function (e) {
       });
     }, { threshold: 0.12 });
 
-    document.querySelectorAll(".card, .step, .contact, .eyebrow, section h2").forEach(function (el, i) {
+    document.querySelectorAll(".card, .step, .panel, .contact, .eyebrow, section h2").forEach(function (el, i) {
       el.classList.add("rv");
       el.style.setProperty("--d", (i % 4) * 70 + "ms");                     // atraso escalonado
       reveal.observe(el);
@@ -414,4 +419,175 @@ document.addEventListener("keydown", function (e) {
   window.addEventListener("resize", alignGrid);
   window.addEventListener("load", alignGrid);
   if (window.ResizeObserver) new ResizeObserver(alignGrid).observe(section);
+})();
+
+
+/* ---------- 9. SIMULADOR DE ORÇAMENTO ----------
+   Estimativa de custo pelo CUB/m² do Sinduscon-BA (NBR 12.721, sem desoneração).
+   Conta: custo da obra = área x CUB x fator;  projetos = custo da obra x taxa;  total = obra + projetos. */
+(function () {
+  var areaInput = document.getElementById("calc-area");
+  if (!areaInput) return;
+
+  // >>> ATUALIZE TODO MÊS: valores do CUB-BA (R$/m²) divulgados pelo Sinduscon-BA, sem desoneração <<<
+  // Cada padrão tem valor (v) e mês de referência (m). Padrão que não está na lista não aparece no simulador;
+  // para incluir, basta acrescentar a linha. Os valores abaixo foram reunidos de out e nov/2026.
+  var CUB_TIPOS = [
+    { label: "Residencial unifamiliar (casa)", projetos: [
+      { cod: "R1", label: "R1, casa de 1 pavimento", padroes: {
+        baixo:  { v: 2350.01, m: "nov/2026" },
+        normal: { v: 2744.41, m: "nov/2026" },
+        alto:   { v: 3378.52, m: "nov/2026" } } }
+    ] },
+    { label: "Residencial multifamiliar (prédio)", projetos: [
+      { cod: "PP-4", label: "PP-4, prédio popular (4 pavimentos)", padroes: {
+        baixo:  { v: 2140.64, m: "nov/2026" },
+        normal: { v: 2602.81, m: "nov/2026" } } },
+      { cod: "R-8", label: "R-8, edifício (8 pavimentos)", padroes: {
+        baixo:  { v: 2009.15, m: "out/2026" },
+        normal: { v: 2258.33, m: "nov/2026" },
+        alto:   { v: 2674.05, m: "out/2026" } } },
+      { cod: "R-16", label: "R-16, edifício (16 pavimentos)", padroes: {
+        normal: { v: 2187.04, m: "nov/2026" },
+        alto:   { v: 2837.26, m: "nov/2026" } } }
+    ] },
+    { label: "Comercial, salas e lojas", projetos: [
+      { cod: "CSL-8", label: "CSL-8, salas e lojas (8 pavimentos)", padroes: {
+        normal: { v: 2249.70, m: "nov/2026" } } },
+      { cod: "CSL-16", label: "CSL-16, salas e lojas (16 pavimentos)", padroes: {
+        normal: { v: 2997.18, m: "out/2026" },
+        alto:   { v: 3238.27, m: "out/2026" } } }
+    ] },
+    { label: "Comercial, andares livres (escritórios)", projetos: [
+      { cod: "CAL-8", label: "CAL-8, andares livres (8 pavimentos)", padroes: {
+        normal: { v: 2617.90, m: "nov/2026" } } }
+    ] }
+  ];
+  var PADROES = [["baixo", "Baixo"], ["normal", "Normal"], ["alto", "Alto"]];   // ordem e nome na tela
+  var PADRAO_INICIAL = "alto";                                                  // padrão selecionado ao abrir a página
+
+  // Fatores de acabamento/complexidade (o marcado com padrao: true já vem selecionado)
+  var FATORES = [
+    { label: "1,00x, CUB puro (sem complementos)", valor: 1.00 },
+    { label: "1,15x, Complementos usuais (fundação e extras)", valor: 1.15, padrao: true },
+    { label: "1,30x, Alta complexidade (vãos livres, automação)", valor: 1.30 }
+  ];
+
+  // Cores do gráfico (iguais às da legenda no CSS)
+  var COR_BASE = "#3d7bff", COR_EXTRA = "#1fb866", COR_PROJ = "#bcd0ff";
+
+  var tipoSelect = document.getElementById("calc-tipo");
+  var projetoSelect = document.getElementById("calc-projeto");
+  var padraoSelect = document.getElementById("calc-padrao");
+  var cubInput = document.getElementById("calc-cub");
+  var cubNote = document.getElementById("calc-cub-ref");
+  var taxaInput = document.getElementById("calc-taxa");
+  var fatorSelect = document.getElementById("calc-fator");
+  var donut = document.getElementById("calc-donut");
+  var whatsapp = document.getElementById("calc-wa");
+  var cubChoice = "";                                // descrição do padrão escolhido (vai para a mensagem do WhatsApp)
+
+  function money(v) { return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
+  function percent(v) { return v.toFixed(1).replace(".", ",") + "%"; }
+  function decimal(v) { return v.toString().replace(".", ","); }
+  function text(id, value) { document.getElementById(id).textContent = value; }
+
+  // Troca as opções de um seletor (values = lista de [valor, texto])
+  function fillSelect(select, items, selectedValue) {
+    select.innerHTML = "";
+    items.forEach(function (item) {
+      var option = document.createElement("option");
+      option.value = item[0];
+      option.textContent = item[1];
+      option.selected = String(item[0]) === String(selectedValue);
+      select.appendChild(option);
+    });
+  }
+
+  // Cascata: tipo -> projeto-padrão -> padrão de acabamento (só aparecem os que têm valor de CUB)
+  function updateProjetos() {
+    var tipo = CUB_TIPOS[tipoSelect.value];
+    fillSelect(projetoSelect, tipo.projetos.map(function (p, i) { return [i, p.label]; }), 0);
+    updatePadroes();
+  }
+  function updatePadroes() {
+    var projeto = CUB_TIPOS[tipoSelect.value].projetos[projetoSelect.value];
+    var disponiveis = PADROES.filter(function (p) { return projeto.padroes[p[0]]; });
+    var atual = padraoSelect.value;
+    var escolhido = disponiveis.some(function (p) { return p[0] === atual; }) ? atual
+      : (projeto.padroes[PADRAO_INICIAL] ? PADRAO_INICIAL : (projeto.padroes.normal ? "normal" : disponiveis[0][0]));   // mantém o padrão; senão o inicial, senão "normal"
+    fillSelect(padraoSelect, disponiveis, escolhido);
+    fillCub();
+  }
+  // Preenche o campo do CUB com o valor do padrão escolhido
+  function fillCub() {
+    var projeto = CUB_TIPOS[tipoSelect.value].projetos[projetoSelect.value];
+    var dado = projeto.padroes[padraoSelect.value];
+    var nomePadrao = padraoSelect.options[padraoSelect.selectedIndex].textContent;
+    cubInput.value = dado.v;
+    cubNote.textContent = "CUB-BA " + projeto.cod + " " + nomePadrao.toLowerCase() + ", ref. " + dado.m + ".";
+    cubChoice = CUB_TIPOS[tipoSelect.value].label + ", " + projeto.cod + " padrão " + nomePadrao.toLowerCase();
+    calculate();
+  }
+
+  // Faz a conta e atualiza a tela
+  function calculate() {
+    var area = Math.max(0, parseFloat(areaInput.value) || 0);
+    var cub = Math.max(0, parseFloat(cubInput.value) || 0);
+    var taxa = Math.max(0, parseFloat(taxaInput.value) || 0);
+    var fator = parseFloat(fatorSelect.value) || 1;
+
+    var base = area * cub;                           // CUB puro
+    var obra = base * fator;                         // com acabamento/complexidade
+    var extras = Math.max(0, obra - base);           // o que o fator acrescenta
+    var projetos = obra * (taxa / 100);
+    var total = obra + projetos;
+
+    var pctBase = total > 0 ? base / total * 100 : 0;
+    var pctExtra = total > 0 ? extras / total * 100 : 0;
+    var pctProj = total > 0 ? projetos / total * 100 : 0;
+
+    text("calc-obra", money(obra));
+    text("calc-obra-m2", "Custo efetivo: " + money(area > 0 ? obra / area : 0) + " / m²");
+    text("calc-label-taxa", decimal(taxa) + "%");
+    text("calc-proj", money(projetos));
+    text("calc-proj-m2", "Equivalente a " + money(area > 0 ? projetos / area : 0) + " / m²");
+    text("calc-total", money(total));
+    text("calc-pct", percent(pctProj));
+    text("calc-leg-fator", fator.toFixed(2).replace(".", ",") + "x");
+    text("calc-leg-taxa", decimal(taxa) + "%");
+    text("calc-leg-base", money(base) + " (" + percent(pctBase) + ")");
+    text("calc-leg-extra", money(extras) + " (" + percent(pctExtra) + ")");
+    text("calc-leg-proj", money(projetos) + " (" + percent(pctProj) + ")");
+
+    // gráfico de rosca: três fatias seguidas (base, complementos, projetos)
+    var corte1 = pctBase.toFixed(2), corte2 = (pctBase + pctExtra).toFixed(2);
+    donut.style.background = "conic-gradient(" + COR_BASE + " 0% " + corte1 + "%, " + COR_EXTRA + " " + corte1 +
+      "% " + corte2 + "%, " + COR_PROJ + " " + corte2 + "% 100%)";
+
+    // o botão do WhatsApp leva a simulação escrita na mensagem
+    whatsapp.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(
+      "Olá! Fiz a simulação no site da Falcão Arquitetura: " + cubChoice + ", " + decimal(area) + " m², obra estimada em " +
+      money(obra) + " e projetos em " + money(projetos) + " (total " + money(total) + "). Gostaria de um orçamento.");
+  }
+
+  // Monta os seletores e liga os eventos
+  fillSelect(tipoSelect, CUB_TIPOS.map(function (t, i) { return [i, t.label]; }), 0);
+  fillSelect(fatorSelect, FATORES.map(function (f) { return [f.valor, f.label]; }),
+    (FATORES.filter(function (f) { return f.padrao; })[0] || FATORES[0]).valor);
+
+  tipoSelect.addEventListener("change", updateProjetos);
+  projetoSelect.addEventListener("change", updatePadroes);
+  padraoSelect.addEventListener("change", fillCub);
+  cubInput.addEventListener("input", function () {   // CUB digitado à mão: avisa e usa o valor
+    cubNote.textContent = "Valor personalizado.";
+    cubChoice = CUB_TIPOS[tipoSelect.value].label + ", CUB personalizado";
+    calculate();
+  });
+  [areaInput, taxaInput, fatorSelect].forEach(function (el) {
+    el.addEventListener("input", calculate);
+    el.addEventListener("change", calculate);
+  });
+
+  updateProjetos();
 })();
