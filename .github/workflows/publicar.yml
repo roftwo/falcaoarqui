@@ -2,12 +2,12 @@
 # Antes de publicar, atualiza a lista de fotos (images/manifest.js); por isso basta
 # colocar uma imagem em images/projetos, images/obras ou images/desenhos.
 #
-# Requisito (uma vez só): Settings > Pages > Source = "GitHub Actions".
+# Requisito (uma vez só): Settings > Pages > Build and deployment > Source = "GitHub Actions".
 name: Publicar site
 
 on:
   push:
-    branches: [main]
+    branches: [main, master]
   workflow_dispatch:          # permite rodar manualmente na aba Actions
 
 permissions:
@@ -27,7 +27,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Baixar o repositório
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Atualizar a lista de fotos
         run: python3 tools/gerar-manifesto.py
@@ -41,7 +41,7 @@ jobs:
         uses: actions/configure-pages@v5
 
       - name: Enviar o site
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: _site
 
