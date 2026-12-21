@@ -595,7 +595,7 @@ document.addEventListener("keydown", function (e) {
   var ring = document.getElementById("orbitRing");
   if (!world || !house) return;
 
-  var ORBIT_MAX = 250;         // raio máximo do círculo dos botões (px, antes da escala); em telas estreitas ele diminui para não cortar
+  var ORBIT_MAX = 300;         // raio máximo do círculo dos botões (px, antes da escala); em telas estreitas ele diminui para não cortar
   var ORBIT_HEIGHT = -70;      // altura do círculo em relação ao chão (negativo = para cima)
   var ORBIT_SPEED = 0.35;      // graus por quadro (giro dos botões)
   var HOUSE_SPEED = 0.18;      // graus por quadro (giro da maquete)
