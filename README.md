@@ -99,6 +99,7 @@ Verifique nesta ordem:
 - **WhatsApp:** o site tem um único botão de WhatsApp, o botão verde flutuante no canto da tela. Em `js/main.js`, ajuste `WHATSAPP_NUMBER` (55 + DDD + número, só dígitos) e a mensagem logo abaixo. Para criar outro botão, use um link com o atributo `data-wa`.
 - **Textos, endereço, e-mail e YouTube:** em `index.html`.
 - **Topo (hero) com maquete 3D:** os 3 botões que giram em volta da maquete estão no `index.html` (classe `orb-btn`); para mudar o destino, troque o `href`. A forma da maquete (as caixas) e a velocidade do giro ficam na parte 10 do `js/main.js` (lista `PARTES` e `ORBIT_SPEED`). Quem pede "menos animação" no aparelho vê os botões parados, lado a lado.
+- **Cartões que abrem:** nos cartões das seções Serviços, Execução e Regularização, o título e a etiqueta ficam à mostra e a descrição só aparece ao passar o mouse, ao focar com o teclado ou ao clicar (o clique mantém aberto). O texto de cada cartão fica no `index.html`; o comportamento está na parte 11 do `js/main.js`.
 - **Quem sou e currículo:** em `index.html`, seção "SOBRE E CURRÍCULO". Para incluir um item na linha do tempo, copie um `<li>` da lista.
 - **Foto da seção "Quem sou":** salve a sua foto como `images/perfil.jpg` (ou `perfil.png`, `perfil.webp`) e envie para o GitHub. Ela substitui o avatar provisório sozinha. Prefira uma foto quadrada ou de rosto, com pelo menos 400 px.
 - **Simulador de orçamento:** os valores do CUB-BA ficam no começo da parte 9 do `js/main.js` (`CUB_TIPOS`), por tipo de edificação, projeto-padrão e padrão (baixo, normal, alto), cada um com o mês de referência. Atualize todo mês com os valores do Sinduscon-BA, sem desoneração. Para incluir um padrão que falta (como CAL-8 alto), acrescente uma linha `alto: { v: 0000.00, m: "mês/ano" }`. Os fatores de acabamento (`FATORES`) ficam logo abaixo.
@@ -112,7 +113,7 @@ Cada arquivo tem um índice no topo e comentários em cada etapa.
 
 - **index.html:** uma seção por bloco do site, cada uma com um comentário `<!-- ===== NOME ===== -->`.
 - **css/style.css:** 21 partes numeradas, mais as 13b e 13c (sobre e simulador) (cores, base, botões, cabeçalho, carrossel, mapa, celular...).
-- **js/main.js:** 10 partes numeradas (WhatsApp, fotos, foto ampliada, carrossel 3D, fundo, animações, projetos em movimento, simulador de orçamento, maquete 3D do topo...).
+- **js/main.js:** 11 partes numeradas (WhatsApp, fotos, foto ampliada, carrossel 3D, fundo, animações, projetos em movimento, simulador de orçamento, maquete 3D do topo, cartões que abrem...).
 
 ## Antes de divulgar
 

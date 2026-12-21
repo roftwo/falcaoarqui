@@ -246,10 +246,10 @@ section:not(#contato) h2, section:not(#contato) .eyebrow,
 
 
 /* ---------- 9. CARTÕES E GRADES ---------- */
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; align-items: start; }   /* start: só o cartão aberto cresce */
 .grid--spaced { margin-bottom: 18px; }
 .card {
-  padding: 28px; border-radius: 22px;
+  position: relative; padding: 28px; border-radius: 22px; cursor: pointer;
   background: color-mix(in srgb, var(--surface) 62%, transparent);             /* vidro fosco */
   backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3);
   border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
@@ -267,8 +267,32 @@ section:not(#contato) h2, section:not(#contato) .eyebrow,
   font-size: 11px; font-weight: 800; letter-spacing: .1em; color: var(--accent);
   max-width: 100%; overflow-wrap: anywhere;                 /* tags longas não saem do cartão em telas muito estreitas */
 }
-.card h3 { margin: 12px 0 8px; font-size: 20px; }
-.card p { margin: 0; font-size: 15px; color: var(--muted); }
+.card h3 { margin: 12px 0 0; font-size: 20px; }
+.card p { margin: 8px 0 0; font-size: 15px; color: var(--muted); }
+.card-toggle {                                              /* o título é um botão (acessível pelo teclado) */
+  display: block; width: 100%; margin: 0; padding: 0; font: inherit; color: inherit; text-align: left;
+  background: none; border: 0; cursor: pointer;
+}
+.card::after {                                              /* sinal de + no canto: indica que o cartão abre */
+  content: "+"; position: absolute; top: 16px; right: 16px; display: grid; place-items: center;
+  width: 26px; height: 26px; border-radius: 50%; font-size: 17px; font-weight: 800; line-height: 1; color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent); transition: transform .3s;
+}
+.card.open::after, .card:focus-within::after { transform: rotate(45deg); }
+/* Texto escondido: só aparece com o cartão aberto (clique), com foco (teclado) ou com o mouse em cima */
+.card-more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
+.card-more-inner { min-height: 0; overflow: hidden; visibility: hidden; opacity: 0; transition: opacity .3s, visibility 0s .35s; }
+.card.open .card-more, .card:focus-within .card-more { grid-template-rows: 1fr; }
+.card.open .card-more-inner, .card:focus-within .card-more-inner { visibility: visible; opacity: 1; transition: opacity .3s, visibility 0s; }
+@media (hover: hover) {
+  .card:hover .card-more { grid-template-rows: 1fr; }
+  .card:hover .card-more-inner { visibility: visible; opacity: 1; transition: opacity .3s, visibility 0s; }
+  .card:hover::after { transform: rotate(45deg); }
+}
+.card-link {                                                /* link para a seção, dentro do texto dos 3 cartões grandes */
+  display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 800; color: var(--accent);
+  border-bottom: 1px solid var(--accent);
+}
 
 
 /* ---------- 10. PROJETOS: CARROSSEL 3D ----------
@@ -635,7 +659,9 @@ footer { padding: 36px 0 48px; text-align: center; font-size: 13px; color: var(-
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }   /* item sobrando ocupa a linha toda */
   .grid .card { padding: 18px 16px; }
-  .grid .card h3 { font-size: 17px; line-height: 1.2; overflow-wrap: anywhere; }
+  .grid .card h3 { font-size: 16px; line-height: 1.2; overflow-wrap: break-word; hyphens: auto; }   /* quebra palavras longas com hífen */
+  .card .n { max-width: calc(100% - 30px); padding: 3px 8px; font-size: 10px; letter-spacing: .04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card::after { top: 12px; right: 12px; width: 22px; height: 22px; font-size: 15px; }
   .grid .card p { font-size: 13.5px; line-height: 1.5; }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; }
   .step b { font-size: 16px; }

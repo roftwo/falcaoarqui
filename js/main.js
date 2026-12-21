@@ -7,6 +7,7 @@
     4. Projetos: carrossel 3D            8. Alinhamento do grid
                                          9. Simulador de orçamento
                                         10. Hero: maquete 3D e botões em órbita
+                                        11. Cartões que abrem ao clicar
    As fotos vêm de images/manifest.js (gerado sozinho a partir das pastas de imagens) e
    alimentam o carrossel, a galeria em grade, a foto ampliada e a seção em movimento.
    ========================================================================== */
@@ -719,4 +720,43 @@ document.addEventListener("keydown", function (e) {
   readCss();
   render();
   tick();
+})();
+
+
+/* ---------- 11. CARTÕES QUE ABREM AO CLICAR ----------
+   Nos cartões (.card) o título e a etiqueta ficam sempre à mostra; a descrição só aparece com o mouse em cima,
+   com foco do teclado ou depois de um clique (o clique "prende" o cartão aberto; outro clique fecha). */
+(function () {
+  document.querySelectorAll(".card").forEach(function (card) {
+    var title = card.querySelector("h3");
+    if (!title || !card.querySelector("p")) return;
+
+    // tudo que não é etiqueta nem título (descrição e link) vai para uma caixa que abre e fecha
+    var inner = document.createElement("div");
+    inner.className = "card-more-inner";
+    [].slice.call(card.children).forEach(function (el) {
+      if (el !== title && !el.classList.contains("n")) inner.appendChild(el);
+    });
+    var more = document.createElement("div");
+    more.className = "card-more";
+    more.appendChild(inner);
+    card.appendChild(more);
+
+    // o título vira um botão, assim o teclado (Tab, Enter, Espaço) e os leitores de tela também abrem o cartão
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "card-toggle";
+    button.setAttribute("aria-expanded", "false");
+    button.textContent = title.textContent;
+    title.textContent = "";
+    title.appendChild(button);
+
+    // clicar em qualquer ponto do cartão (menos em links) abre ou fecha
+    card.addEventListener("click", function (e) {
+      if (e.target.closest("a")) return;
+      var open = !card.classList.contains("open");
+      card.classList.toggle("open", open);
+      button.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
 })();
