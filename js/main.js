@@ -6,6 +6,7 @@
     3. Foto ampliada (lightbox)          7. Projetos em movimento (tela cheia)
     4. Projetos: carrossel 3D            8. Alinhamento do grid
                                          9. Simulador de orçamento
+                                        10. Hero: maquete 3D e botões em órbita
    As fotos vêm de images/manifest.js (gerado sozinho a partir das pastas de imagens) e
    alimentam o carrossel, a galeria em grade, a foto ampliada e a seção em movimento.
    ========================================================================== */
@@ -17,7 +18,7 @@ var WHATSAPP_NUMBER = "5573991113429";
 // Mensagem que já aparece escrita quando a pessoa abre a conversa
 var WHATSAPP_MESSAGE = "Olá! Vi o site da Falcão Arquitetura e gostaria de conversar sobre um projeto.";
 
-// Todo link com o atributo data-wa vira um link para o WhatsApp
+// Todo link com o atributo data-wa vira um link para o WhatsApp (hoje só o botão flutuante)
 document.querySelectorAll("[data-wa]").forEach(function (a) {
   a.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(WHATSAPP_MESSAGE);
   a.target = "_blank";
@@ -484,8 +485,6 @@ document.addEventListener("keydown", function (e) {
   var taxaInput = document.getElementById("calc-taxa");
   var fatorSelect = document.getElementById("calc-fator");
   var donut = document.getElementById("calc-donut");
-  var whatsapp = document.getElementById("calc-wa");
-  var cubChoice = "";                                // descrição do padrão escolhido (vai para a mensagem do WhatsApp)
 
   function money(v) { return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
   function percent(v) { return v.toFixed(1).replace(".", ",") + "%"; }
@@ -526,7 +525,6 @@ document.addEventListener("keydown", function (e) {
     var nomePadrao = padraoSelect.options[padraoSelect.selectedIndex].textContent;
     cubInput.value = dado.v;
     cubNote.textContent = "CUB-BA " + projeto.cod + " " + nomePadrao.toLowerCase() + ", ref. " + dado.m + ".";
-    cubChoice = CUB_TIPOS[tipoSelect.value].label + ", " + projeto.cod + " padrão " + nomePadrao.toLowerCase();
     calculate();
   }
 
@@ -564,11 +562,6 @@ document.addEventListener("keydown", function (e) {
     var corte1 = pctBase.toFixed(2), corte2 = (pctBase + pctExtra).toFixed(2);
     donut.style.background = "conic-gradient(" + COR_BASE + " 0% " + corte1 + "%, " + COR_EXTRA + " " + corte1 +
       "% " + corte2 + "%, " + COR_PROJ + " " + corte2 + "% 100%)";
-
-    // o botão do WhatsApp leva a simulação escrita na mensagem
-    whatsapp.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(
-      "Olá! Fiz a simulação no site da Falcão Arquitetura: " + cubChoice + ", " + decimal(area) + " m², obra estimada em " +
-      money(obra) + " e projetos em " + money(projetos) + " (total " + money(total) + "). Gostaria de um orçamento.");
   }
 
   // Monta os seletores e liga os eventos
@@ -581,7 +574,6 @@ document.addEventListener("keydown", function (e) {
   padraoSelect.addEventListener("change", fillCub);
   cubInput.addEventListener("input", function () {   // CUB digitado à mão: avisa e usa o valor
     cubNote.textContent = "Valor personalizado.";
-    cubChoice = CUB_TIPOS[tipoSelect.value].label + ", CUB personalizado";
     calculate();
   });
   [areaInput, taxaInput, fatorSelect].forEach(function (el) {
@@ -590,4 +582,141 @@ document.addEventListener("keydown", function (e) {
   });
 
   updateProjetos();
+})();
+
+
+/* ---------- 10. HERO: MAQUETE 3D E BOTÕES EM ÓRBITA ----------
+   A maquete é feita de caixas 3D de CSS (sem biblioteca). Os 3 botões giram em volta dela:
+   a cada quadro calculamos a posição de cada um num círculo e o CSS faz o resto. */
+(function () {
+  var world = document.getElementById("world");
+  var house = document.getElementById("house");
+  var ring = document.getElementById("orbitRing");
+  if (!world || !house) return;
+
+  var ORBIT_MAX = 250;         // raio máximo do círculo dos botões (px, antes da escala); em telas estreitas ele diminui para não cortar
+  var ORBIT_HEIGHT = -70;      // altura do círculo em relação ao chão (negativo = para cima)
+  var ORBIT_SPEED = 0.35;      // graus por quadro (giro dos botões)
+  var HOUSE_SPEED = 0.18;      // graus por quadro (giro da maquete)
+
+  /* --- Maquete: cada linha é uma caixa. x e z = posição no chão (centro); base = altura do fundo;
+         w, d, h = largura, profundidade e altura; mat = material (classe m-... no CSS) --- */
+  var PARTES = [
+    { x: 0,    z: 0,   w: 400, d: 320, base: -10, h: 10,  mat: "m-land"  },   // terreno
+    { x: 10,   z: 100, w: 120, d: 60,  base: 0,   h: 3,   mat: "m-pool"  },   // piscina
+    { x: -40,  z: -25, w: 250, d: 150, base: 0,   h: 68,  mat: "m-glass" },   // térreo envidraçado
+    { x: -15,  z: -45, w: 205, d: 115, base: 68,  h: 62,  mat: "m-wall"  },   // pavimento superior
+    { x: -15,  z: 31,  w: 215, d: 36,  base: 68,  h: 3,   mat: "m-wood"  },   // deck do terraço
+    { x: -15,  z: 49,  w: 215, d: 2,   base: 71,  h: 16,  mat: "m-glass" },   // guarda-corpo de vidro
+    { x: -15,  z: -44, w: 170, d: 117, base: 82,  h: 30,  mat: "m-glass" },   // faixa de janelas
+    { x: -10,  z: -40, w: 245, d: 150, base: 130, h: 7,   mat: "m-roof"  },   // laje de cobertura
+    { x: -130, z: 78,  w: 52,  d: 52,  base: 0,   h: 150, mat: "m-stone" },   // torre de pedra
+    { x: 138,  z: 102, w: 95,  d: 80,  base: 64,  h: 5,   mat: "m-wood"  },   // cobertura do pergolado
+    { x: 95,   z: 65,  w: 6,   d: 6,   base: 0,   h: 64,  mat: "m-wood"  },   // pilares do pergolado
+    { x: 180,  z: 65,  w: 6,   d: 6,   base: 0,   h: 64,  mat: "m-wood"  },
+    { x: 95,   z: 140, w: 6,   d: 6,   base: 0,   h: 64,  mat: "m-wood"  },
+    { x: 180,  z: 140, w: 6,   d: 6,   base: 0,   h: 64,  mat: "m-wood"  }
+  ];
+
+  // Monta uma caixa 3D com 6 lados (frente, trás, direita, esquerda, topo e fundo)
+  function addBox(p) {
+    var box = document.createElement("div");
+    box.className = "box";
+    box.style.transform = "translate3d(" + p.x + "px," + (-(p.base + p.h / 2)) + "px," + p.z + "px)";
+    [
+      [p.w, p.h, "translateZ(" + p.d / 2 + "px)"],
+      [p.w, p.h, "rotateY(180deg) translateZ(" + p.d / 2 + "px)"],
+      [p.d, p.h, "rotateY(90deg) translateZ(" + p.w / 2 + "px)"],
+      [p.d, p.h, "rotateY(-90deg) translateZ(" + p.w / 2 + "px)"],
+      [p.w, p.d, "rotateX(90deg) translateZ(" + p.h / 2 + "px)"],
+      [p.w, p.d, "rotateX(-90deg) translateZ(" + p.h / 2 + "px)"]
+    ].forEach(function (side) {
+      var face = document.createElement("div");
+      face.className = "face " + p.mat;
+      face.style.width = side[0] + "px";
+      face.style.height = side[1] + "px";
+      face.style.left = (-side[0] / 2) + "px";
+      face.style.top = (-side[1] / 2) + "px";
+      face.style.transform = side[2];
+      box.appendChild(face);
+    });
+    house.appendChild(box);
+  }
+  PARTES.forEach(addBox);
+
+  var radius = ORBIT_MAX;      // raio em uso (recalculado conforme a largura da tela)
+
+  // Trilho tracejado do círculo dos botões
+  function placeRing() {
+    ring.style.width = ring.style.height = (radius * 2) + "px";
+    ring.style.left = ring.style.top = (-radius) + "px";
+    ring.style.transform = "translate3d(0," + ORBIT_HEIGHT + "px,0) rotateX(90deg)";
+  }
+
+  // --- Botões em órbita ---
+  var buttons = [].slice.call(world.querySelectorAll(".orb-btn"));
+  if (reduceMotion) world.classList.add("static");   // o CSS compacta os botões quando não há animação
+  var houseAngle = 0, orbitAngle = 0, paused = false, visible = true;
+  var tilt = 0, scale = 1;                           // lidos do CSS (variáveis --tilt e --sc)
+
+  var sceneWidth = 0;                                // largura da área da maquete
+
+  function readCss() {
+    var style = getComputedStyle(world);
+    tilt = parseFloat(style.getPropertyValue("--tilt")) || 0;
+    scale = parseFloat(style.getPropertyValue("--sc")) || 1;
+    // o círculo não pode passar da borda da tela: usa a distância do centro da maquete até a borda mais próxima
+    var box = world.parentNode.getBoundingClientRect();
+    sceneWidth = box.width;
+    var centerX = box.left + box.width / 2;
+    var edge = Math.min(centerX, window.innerWidth - centerX);
+    radius = Math.max(100, Math.min(ORBIT_MAX, (edge - 95) / scale));
+    placeRing();
+  }
+
+  function render() {
+    house.style.transform = "rotateY(" + houseAngle.toFixed(2) + "deg)";
+    buttons.forEach(function (btn, i) {
+      var t = (orbitAngle + i * 120) * Math.PI / 180;
+      var x = radius * Math.sin(t);
+      var y = ORBIT_HEIGHT;
+      var z = radius * Math.cos(t);
+      if (reduceMotion) {                                                  // sem animação: os 3 ficam em fila, na frente da maquete
+        x = (i - 1) * (Math.min(sceneWidth - 16, 660) / 3) / scale;
+        y = ORBIT_HEIGHT + 190;
+        z = radius;
+      }
+      var depth = (z + radius) / (2 * radius);                             // 0 = no fundo, 1 = na frente
+      btn.style.opacity = (0.45 + 0.55 * depth).toFixed(2);
+      // o botão sempre fica de frente para a tela: desfaz a inclinação e a escala do mundo
+      btn.style.transform = "translate3d(" + x.toFixed(1) + "px," + y + "px," + z.toFixed(1) + "px) " +
+        "translate(-50%,-50%) rotateX(" + (-tilt) + "deg) scale(" + (1 / scale).toFixed(3) + ")";
+    });
+  }
+
+  function tick() {
+    if (visible && !paused && !reduceMotion) {
+      orbitAngle += ORBIT_SPEED;
+      houseAngle += HOUSE_SPEED;
+    }
+    if (visible) render();
+    requestAnimationFrame(tick);
+  }
+
+  // O giro para enquanto o mouse ou o teclado estiver num botão (facilita o clique)
+  buttons.forEach(function (btn) {
+    btn.addEventListener("mouseenter", function () { paused = true; });
+    btn.addEventListener("mouseleave", function () { paused = false; });
+    btn.addEventListener("focus", function () { paused = true; });
+    btn.addEventListener("blur", function () { paused = false; });
+  });
+  // Só anima enquanto o topo da página está na tela
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; }).observe(world.parentNode);
+  }
+
+  window.addEventListener("resize", function () { readCss(); render(); });
+  readCss();
+  render();
+  tick();
 })();
