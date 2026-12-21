@@ -18,20 +18,30 @@
 <!-- ============ CABEÇALHO ============ Logo, menu (some no celular) e botão do WhatsApp. -->
 <header><div class="wrap">
   <a class="logo" href="#topo">Falcão<span>.</span> Arquitetura</a>
-  <nav><a href="#servicos">Serviços</a><a href="#projetos">Projetos</a><a href="#execucao">Execução</a><a href="#regularizacao">Regularização</a><a href="#processo">Como trabalhamos</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></nav>
-  <a class="btn sm" data-wa href="#contato">WhatsApp</a>
+  <nav><a href="#servicos">Serviços</a><a href="#projetos">Projetos</a><a href="#orcamento">Orçamento</a><a href="#execucao">Execução</a><a href="#regularizacao">Regularização</a><a href="#processo">Como trabalhamos</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></nav>
 </div></header>
 
 
 <!-- ============ INÍCIO (HERO) ============
-     A foto do topo é images/hero.jpg (definida em css/style.css, parte 6). -->
+     A foto de fundo é images/hero.jpg (definida em css/style.css, parte 6). -->
 <div class="hero" id="topo"><div class="wrap">
-  <div class="eyebrow">Arquitetura em Ilhéus · Bahia</div>
-  <h1>Espaços pensados para a sua vida.</h1>
-  <p>Projetos residenciais, comerciais e de interiores com design contemporâneo, funcionalidade e identidade, do primeiro traço à obra entregue.</p>
-  <a class="btn" data-wa href="#contato">
-    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.7-1.2-4.4-3.9-4.5-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.3.5-.4.4c-.1.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.6.3.1.2.1.8-.1 1.3Z"/></svg>
-    Converse no WhatsApp</a>
+  <div class="hero-text">
+    <div class="eyebrow">Arquitetura em Ilhéus · Bahia</div>
+    <h1>Espaços pensados para a sua vida.</h1>
+    <p>Projetos residenciais, comerciais e de interiores com design contemporâneo, funcionalidade e identidade, do primeiro traço à obra entregue.</p>
+  </div>
+
+  <!-- Maquete 3D de um projeto (montada pelo js/main.js, item 10) com 3 botões orbitando em volta.
+       Para trocar o destino de um botão, mude o href. Os números 01, 02 e 03 são só enfeite. -->
+  <div class="hero-scene" role="group" aria-label="Maquete 3D de um projeto com atalhos para projetos, orçamento e vídeos">
+    <div class="world" id="world">
+      <div class="orbit-ring" id="orbitRing" aria-hidden="true"></div>
+      <div class="house" id="house" aria-hidden="true"></div>
+      <a class="orb-btn" href="#projetos"><span>01</span>Projetos</a>
+      <a class="orb-btn" href="#orcamento"><span>02</span>Orçamento</a>
+      <a class="orb-btn" href="#videos"><span>03</span>Vídeos</a>
+    </div>
+  </div>
 </div></div>
 
 
@@ -72,52 +82,12 @@
 </div></section>
 
 
-<!-- ============ EXECUÇÃO DE OBRAS ============ Projetos necessários para executar a obra. -->
-<section id="execucao"><div class="wrap">
-  <div class="eyebrow">Execução de obras</div>
-  <h2>Todos os projetos para executar a obra.</h2>
-  <div class="grid">
-    <div class="card"><div class="n">ARQUITETURA</div><h3>Projeto executivo</h3><p>Plantas, cortes, fachadas e detalhamentos para a equipe de obra executar sem dúvidas.</p></div>
-    <div class="card"><div class="n">ESTRUTURA</div><h3>Projeto estrutural</h3><p>Fundações, pilares, vigas e lajes dimensionados, com armaduras e fôrmas detalhadas.</p></div>
-    <div class="card"><div class="n">ELÉTRICA</div><h3>Projeto elétrico</h3><p>Pontos de luz e tomadas, circuitos, quadro de distribuição e dimensionamento da carga.</p></div>
-    <div class="card"><div class="n">HIDRÁULICA</div><h3>Projeto hidrossanitário</h3><p>Água fria e quente, esgoto, águas pluviais e reservatórios.</p></div>
-    <div class="card"><div class="n">TELECOM</div><h3>Telecomunicações e dados</h3><p>Cabeamento de internet e telefonia, interfone e câmeras.</p></div>
-    <div class="card"><div class="n">CLIMATIZAÇÃO</div><h3>Ar-condicionado e ventilação</h3><p>Pontos, drenos e infraestrutura para climatização e exaustão.</p></div>
-    <div class="card"><div class="n">GÁS</div><h3>Instalações de gás</h3><p>Rede de GLP ou gás natural, com pontos e ventilação, quando houver.</p></div>
-    <div class="card"><div class="n">GESTÃO</div><h3>Orçamento e cronograma</h3><p>Quantitativos, custos e prazos da obra, com compatibilização entre os projetos.</p></div>
-  </div>
-  <p class="note">As exigências variam conforme o município, o tipo e a área da obra. Conte o seu caso e indicamos quais projetos são necessários.</p>
-  <div class="actions">
-    <a class="btn" data-wa href="#contato">Pedir orçamento no WhatsApp</a>
-    <a class="btn alt" href="#orcamento">Simular o custo da obra</a>
-  </div>
-</div></section>
-
-
-<!-- ============ REGULARIZAÇÃO DE IMÓVEIS ============ Documentos exigidos para o imóvel ficar legalizado. -->
-<section id="regularizacao"><div class="wrap">
-  <div class="eyebrow">Regularização de imóveis</div>
-  <h2>Documentação em dia, imóvel sem dor de cabeça.</h2>
-  <div class="grid">
-    <div class="card"><div class="n">PREFEITURA</div><h3>Alvará de construção</h3><p>Licença para iniciar obra nova, emitida a partir do projeto aprovado.</p></div>
-    <div class="card"><div class="n">PREFEITURA</div><h3>Alvará de reforma e ampliação</h3><p>Autorização para reformar, ampliar ou demolir uma construção existente.</p></div>
-    <div class="card"><div class="n">PREFEITURA</div><h3>Habite-se</h3><p>Documento que atesta a conclusão da obra conforme o projeto aprovado e libera o uso do imóvel.</p></div>
-    <div class="card"><div class="n">LEVANTAMENTO</div><h3>Cadastro arquitetônico</h3><p>Medição e desenho do imóvel como ele é hoje, base para qualquer regularização.</p></div>
-    <div class="card"><div class="n">REGULARIZAÇÃO</div><h3>Obra existente sem projeto</h3><p>Aprovação de construções feitas sem licença ou com diferenças em relação ao projeto original.</p></div>
-    <div class="card"><div class="n">CARTÓRIO</div><h3>Averbação na matrícula</h3><p>Registro da construção ou ampliação na matrícula do imóvel, com os documentos técnicos necessários.</p></div>
-    <div class="card"><div class="n">CAU</div><h3>RRT</h3><p>Registro de Responsabilidade Técnica dos serviços de projeto e execução.</p></div>
-  </div>
-  <p class="note">As exigências variam conforme o município e a situação de cada imóvel. Conte o seu caso e indicamos o caminho.</p>
-  <a class="btn" data-wa href="#contato">Tirar dúvidas no WhatsApp</a>
-</div></section>
-
-
 <!-- ============ SIMULADOR DE ORÇAMENTO ============
      Estimativa de custo pelo CUB/m² do Sinduscon-BA (sem desoneração), para residencial (unifamiliar e
      multifamiliar) e comercial, nos padrões baixo, normal e alto.
      Os valores do CUB e as regras de cálculo ficam no js/main.js (item 9). As opções dos campos
      "Tipo", "Projeto-padrão", "Padrão" e "Fator" são criadas por lá. -->
-<section id="orcamento" class="no-top"><div class="wrap">
+<section id="orcamento"><div class="wrap">
   <div class="eyebrow">Simulador de orçamento</div>
   <h2>Quanto custa construir sua casa?</h2>
   <div class="calc">
@@ -174,10 +144,47 @@
           <li><span class="dot dot-proj"></span>Projetos (<span id="calc-leg-taxa">3%</span>)<b id="calc-leg-proj"></b></li>
         </ul>
       </div>
-      <a class="btn" id="calc-wa" data-wa href="#contato">Pedir orçamento detalhado no WhatsApp</a>
       <p class="calc-foot">Base de cálculo: Sinduscon-BA (CUB/m², NBR 12.721, sem desoneração). Os valores do CUB mudam todo mês e esta é apenas uma estimativa para estudo de viabilidade, não um orçamento.</p>
     </div>
   </div>
+</div></section>
+
+
+<!-- ============ EXECUÇÃO DE OBRAS ============ Projetos necessários para executar a obra. -->
+<section id="execucao"><div class="wrap">
+  <div class="eyebrow">Execução de obras</div>
+  <h2>Todos os projetos para executar a obra.</h2>
+  <div class="grid">
+    <div class="card"><div class="n">ARQUITETURA</div><h3>Projeto executivo</h3><p>Plantas, cortes, fachadas e detalhamentos para a equipe de obra executar sem dúvidas.</p></div>
+    <div class="card"><div class="n">ESTRUTURA</div><h3>Projeto estrutural</h3><p>Fundações, pilares, vigas e lajes dimensionados, com armaduras e fôrmas detalhadas.</p></div>
+    <div class="card"><div class="n">ELÉTRICA</div><h3>Projeto elétrico</h3><p>Pontos de luz e tomadas, circuitos, quadro de distribuição e dimensionamento da carga.</p></div>
+    <div class="card"><div class="n">HIDRÁULICA</div><h3>Projeto hidrossanitário</h3><p>Água fria e quente, esgoto, águas pluviais e reservatórios.</p></div>
+    <div class="card"><div class="n">TELECOM</div><h3>Telecomunicações e dados</h3><p>Cabeamento de internet e telefonia, interfone e câmeras.</p></div>
+    <div class="card"><div class="n">CLIMATIZAÇÃO</div><h3>Ar-condicionado e ventilação</h3><p>Pontos, drenos e infraestrutura para climatização e exaustão.</p></div>
+    <div class="card"><div class="n">GÁS</div><h3>Instalações de gás</h3><p>Rede de GLP ou gás natural, com pontos e ventilação, quando houver.</p></div>
+    <div class="card"><div class="n">GESTÃO</div><h3>Orçamento e cronograma</h3><p>Quantitativos, custos e prazos da obra, com compatibilização entre os projetos.</p></div>
+  </div>
+  <p class="note">As exigências variam conforme o município, o tipo e a área da obra. Conte o seu caso e indicamos quais projetos são necessários.</p>
+  <div class="actions">
+    <a class="btn alt" href="#orcamento">Simular o custo da obra</a>
+  </div>
+</div></section>
+
+
+<!-- ============ REGULARIZAÇÃO DE IMÓVEIS ============ Documentos exigidos para o imóvel ficar legalizado. -->
+<section id="regularizacao"><div class="wrap">
+  <div class="eyebrow">Regularização de imóveis</div>
+  <h2>Documentação em dia, imóvel sem dor de cabeça.</h2>
+  <div class="grid">
+    <div class="card"><div class="n">PREFEITURA</div><h3>Alvará de construção</h3><p>Licença para iniciar obra nova, emitida a partir do projeto aprovado.</p></div>
+    <div class="card"><div class="n">PREFEITURA</div><h3>Alvará de reforma e ampliação</h3><p>Autorização para reformar, ampliar ou demolir uma construção existente.</p></div>
+    <div class="card"><div class="n">PREFEITURA</div><h3>Habite-se</h3><p>Documento que atesta a conclusão da obra conforme o projeto aprovado e libera o uso do imóvel.</p></div>
+    <div class="card"><div class="n">LEVANTAMENTO</div><h3>Cadastro arquitetônico</h3><p>Medição e desenho do imóvel como ele é hoje, base para qualquer regularização.</p></div>
+    <div class="card"><div class="n">REGULARIZAÇÃO</div><h3>Obra existente sem projeto</h3><p>Aprovação de construções feitas sem licença ou com diferenças em relação ao projeto original.</p></div>
+    <div class="card"><div class="n">CARTÓRIO</div><h3>Averbação na matrícula</h3><p>Registro da construção ou ampliação na matrícula do imóvel, com os documentos técnicos necessários.</p></div>
+    <div class="card"><div class="n">CAU</div><h3>RRT</h3><p>Registro de Responsabilidade Técnica dos serviços de projeto e execução.</p></div>
+  </div>
+  <p class="note">As exigências variam conforme o município e a situação de cada imóvel. Conte o seu caso e indicamos o caminho.</p>
 </div></section>
 
 
@@ -209,7 +216,6 @@
       <p>Sou arquiteto e urbanista formado pela Universidade Federal da Bahia (UFBA) em 2011 e também formado em Ciência da Computação pela Estácio.</p>
       <p>Trabalho com construção desde os 16 anos. Em 1996 e 1997 estudei nos Estados Unidos. Participei da Bienal José Miguel Aroztegui, concurso estudantil íbero-americano de arquitetura bioclimática promovido pela ANTAC.</p>
       <p>Hoje atendo em Ilhéus e região com projetos, execução de obras e regularização de imóveis.</p>
-      <a class="btn" data-wa href="#contato">Converse comigo no WhatsApp</a>
     </div>
     <div class="panel">
       <h3 class="cv-title">Currículo</h3>
@@ -275,8 +281,7 @@
     <div>
       <div class="eyebrow">Contato</div>
       <h2>Vamos tirar seu projeto do papel?</h2>
-      <p>Conte sua ideia pelo WhatsApp e receba um primeiro retorno rápido.</p>
-      <a class="btn" data-wa href="#contato">Chamar no WhatsApp</a>
+      <p>Conte sua ideia pelo botão verde do WhatsApp, no canto da tela, e receba um primeiro retorno rápido.</p>
     </div>
     <div class="info">
       <div><small>Endereço</small>Rua Santos Dumont, 89, sala 807<br>Centro · Ilhéus · BA</div>
@@ -290,7 +295,7 @@
 
 
 <!-- ============ RODAPÉ ============ O ano é atualizado pelo js/main.js. -->
-<footer><div class="wrap">© <span id="ano">2026</span> Falcão Arquitetura · Ilhéus, Bahia<div class="soc"><a href="https://www.youtube.com/@roftwo" target="_blank" rel="noopener">YouTube</a><a href="mailto:falcao_arquitetura@yahoo.com.br">E-mail</a><a data-wa href="#contato">WhatsApp</a></div></div></footer>
+<footer><div class="wrap">© <span id="ano">2026</span> Falcão Arquitetura · Ilhéus, Bahia<div class="soc"><a href="https://www.youtube.com/@roftwo" target="_blank" rel="noopener">YouTube</a><a href="mailto:falcao_arquitetura@yahoo.com.br">E-mail</a></div></div></footer>
 
 
 <!-- ============ BOTÃO FLUTUANTE DO WHATSAPP ============ -->
